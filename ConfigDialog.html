@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #333;
+      margin-top: 0;
+    }
+    .provider-section {
+      margin: 15px 0;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background-color: #fafafa;
+    }
+    .provider-section h3 {
+      margin: 0 0 10px 0;
+      color: #555;
+      font-size: 16px;
+    }
+    .input-group {
+      margin: 10px 0;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #666;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-family: monospace;
+    }
+    .button-group {
+      margin-top: 10px;
+    }
+    button {
+      padding: 8px 16px;
+      margin-right: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-save {
+      background-color: #4CAF50;
+      color: white;
+    }
+    .btn-save:hover {
+      background-color: #45a049;
+    }
+    .btn-delete {
+      background-color: #f44336;
+      color: white;
+    }
+    .btn-delete:hover {
+      background-color: #da190b;
+    }
+    .btn-close {
+      background-color: #757575;
+      color: white;
+      margin-top: 20px;
+    }
+    .btn-close:hover {
+      background-color: #616161;
+    }
+    .status {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 4px;
+      display: none;
+    }
+    .status.success {
+      background-color: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+    }
+    .status.error {
+      background-color: #f8d7da;
+      border: 1px solid #f5c6cb;
+      color: #721c24;
+    }
+    .info {
+      background-color: #e3f2fd;
+      padding: 10px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #1976d2;
+    }
+    .current-key {
+      font-size: 12px;
+      color: #666;
+      font-family: monospace;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Configure AI API Keys</h2>
+
+    <div class="info">
+      API keys are stored securely in your Google Account's user properties and are only accessible by this script in your spreadsheet.
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="provider-section">
+      <h3>OpenAI (ChatGPT)</h3>
+      <div class="current-key" id="openai-current"></div>
+      <div class="input-group">
+        <label for="openai-key">API Key:</label>
+        <input type="password" id="openai-key" placeholder="sk-...">
+      </div>
+      <div class="button-group">
+        <button class="btn-save" onclick="saveKey('openai')">Save</button>
+        <button class="btn-delete" onclick="deleteKey('openai')">Delete</button>
+      </div>
+    </div>
+
+    <div class="provider-section">
+      <h3>Anthropic (Claude)</h3>
+      <div class="current-key" id="anthropic-current"></div>
+      <div class="input-group">
+        <label for="anthropic-key">API Key:</label>
+        <input type="password" id="anthropic-key" placeholder="sk-ant-...">
+      </div>
+      <div class="button-group">
+        <button class="btn-save" onclick="saveKey('anthropic')">Save</button>
+        <button class="btn-delete" onclick="deleteKey('anthropic')">Delete</button>
+      </div>
+    </div>
+
+    <div class="provider-section">
+      <h3>DeepSeek</h3>
+      <div class="current-key" id="deepseek-current"></div>
+      <div class="input-group">
+        <label for="deepseek-key">API Key:</label>
+        <input type="password" id="deepseek-key" placeholder="sk-...">
+      </div>
+      <div class="button-group">
+        <button class="btn-save" onclick="saveKey('deepseek')">Save</button>
+        <button class="btn-delete" onclick="deleteKey('deepseek')">Delete</button>
+      </div>
+    </div>
+
+    <div class="provider-section">
+      <h3>Google (Gemini)</h3>
+      <div class="current-key" id="google-current"></div>
+      <div class="input-group">
+        <label for="google-key">API Key:</label>
+        <input type="password" id="google-key" placeholder="AIza...">
+      </div>
+      <div class="button-group">
+        <button class="btn-save" onclick="saveKey('google')">Save</button>
+        <button class="btn-delete" onclick="deleteKey('google')">Delete</button>
+      </div>
+    </div>
+
+    <div class="provider-section">
+      <h3>Mistral AI</h3>
+      <div class="current-key" id="mistral-current"></div>
+      <div class="input-group">
+        <label for="mistral-key">API Key:</label>
+        <input type="password" id="mistral-key" placeholder="...">
+      </div>
+      <div class="button-group">
+        <button class="btn-save" onclick="saveKey('mistral')">Save</button>
+        <button class="btn-delete" onclick="deleteKey('mistral')">Delete</button>
+      </div>
+    </div>
+
+    <div class="provider-section">
+      <h3>Perplexity AI</h3>
+      <div class="current-key" id="perplexity-current"></div>
+      <div class="input-group">
+        <label for="perplexity-key">API Key:</label>
+        <input type="password" id="perplexity-key" placeholder="pplx-...">
+      </div>
+      <div class="button-group">
+        <button class="btn-save" onclick="saveKey('perplexity')">Save</button>
+        <button class="btn-delete" onclick="deleteKey('perplexity')">Delete</button>
+      </div>
+    </div>
+
+    <div class="provider-section">
+      <h3>Qwen (Alibaba Cloud)</h3>
+      <div class="current-key" id="qwen-current"></div>
+      <div class="input-group">
+        <label for="qwen-key">API Key:</label>
+        <input type="password" id="qwen-key" placeholder="sk-...">
+      </div>
+      <div class="button-group">
+        <button class="btn-save" onclick="saveKey('qwen')">Save</button>
+        <button class="btn-delete" onclick="deleteKey('qwen')">Delete</button>
+      </div>
+    </div>
+
+    <button class="btn-close" onclick="google.script.host.close()">Close</button>
+  </div>
+
+  <script>
+    // Load current configuration on page load
+    window.addEventListener('load', function() {
+      google.script.run.withSuccessHandler(displayCurrentKeys).getConfiguredKeys();
+    });
+
+    function displayCurrentKeys(keys) {
+      Object.keys(keys).forEach(function(provider) {
+        var element = document.getElementById(provider.toLowerCase() + '-current');
+        if (element) {
+          if (keys[provider]) {
+            element.textContent = 'Current: ' + keys[provider];
+          } else {
+            element.textContent = 'Not configured';
+          }
+        }
+      });
+    }
+
+    function saveKey(provider) {
+      var input = document.getElementById(provider + '-key');
+      var apiKey = input.value.trim();
+
+      if (!apiKey) {
+        showStatus('Please enter an API key', 'error');
+        return;
+      }
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          showStatus(result, 'success');
+          input.value = '';
+          // Refresh the display
+          google.script.run.withSuccessHandler(displayCurrentKeys).getConfiguredKeys();
+        })
+        .withFailureHandler(function(error) {
+          showStatus('Error: ' + error.message, 'error');
+        })
+        .saveAPIKey(provider, apiKey);
+    }
+
+    function deleteKey(provider) {
+      if (!confirm('Are you sure you want to delete the API key for ' + provider + '?')) {
+        return;
+      }
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          showStatus(result, 'success');
+          // Refresh the display
+          google.script.run.withSuccessHandler(displayCurrentKeys).getConfiguredKeys();
+        })
+        .withFailureHandler(function(error) {
+          showStatus('Error: ' + error.message, 'error');
+        })
+        .deleteAPIKey(provider);
+    }
+
+    function showStatus(message, type) {
+      var status = document.getElementById('status');
+      status.textContent = message;
+      status.className = 'status ' + type;
+      status.style.display = 'block';
+
+      setTimeout(function() {
+        status.style.display = 'none';
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
